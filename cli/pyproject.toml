@@ -1,0 +1,23 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "portafolio-cli"
+version = "0.1.0"
+description = "CLI interactivo para administrar el contenido de Mi-portafolio en MongoDB"
+requires-python = ">=3.11"
+dependencies = [
+    "certifi>=2024.8.30",
+    "pymongo>=4.10.0",
+    "python-dotenv>=1.0.1",
+    "python-frontmatter>=1.1.0",
+    "rich>=13.9.0",
+    "typer>=0.15.0",
+]
+
+[project.scripts]
+portafolio = "portafolio_cli.app:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/portafolio_cli"]

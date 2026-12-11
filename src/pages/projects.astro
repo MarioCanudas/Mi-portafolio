@@ -1,0 +1,37 @@
+---
+import Layout from "../layouts/Layout.astro";
+import BackLink from "../components/BackLink.astro";
+import { getProfile, getProjects } from "../lib/mongodb";
+
+const [profile, projects] = await Promise.all([getProfile(), getProjects()]);
+---
+
+<Layout profile={profile} title={`projects — ${profile.name}`}>
+  <h1 class="section-heading">projects</h1>
+  <div class="projects-grid">
+    {
+      projects.map((project) => (
+        <a
+          href={project.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="project-card"
+        >
+          <div class="project-card-inner">
+            <img
+              src={project.image}
+              alt={project.title}
+              class="project-card-img"
+              loading="lazy"
+            />
+            <div class="project-card-body">
+              <h2 class="project-card-title">{project.title}</h2>
+              <p class="project-card-desc">{project.description}</p>
+            </div>
+          </div>
+        </a>
+      ))
+    }
+  </div>
+  <BackLink />
+</Layout>

@@ -1,0 +1,12 @@
+---
+interface Props {
+  text?: string;
+  url?: string;
+}
+
+const { text = "<- back", url = "/" } = Astro.props;
+---
+
+<div class="back-link-wrap">
+  <a href={url} class="back-link">{text}</a>
+</div>

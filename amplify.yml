@@ -1,0 +1,18 @@
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - npm ci
+    build:
+      commands:
+        - npm run build
+        - mv node_modules ./.amplify-hosting/compute/default
+        - node -e 'const fs=require("fs");const keys=["MONGODB_URI","MONGODB_DB"];const lines=keys.filter((k)=>process.env[k]).map((k)=>`${k}=${JSON.stringify(process.env[k])}`);if(lines.length){fs.writeFileSync(".amplify-hosting/compute/default/.env",lines.join("\n")+"\n");}'
+  artifacts:
+    baseDirectory: .amplify-hosting
+    files:
+      - "**/*"
+  cache:
+    paths:
+      - node_modules/**/*

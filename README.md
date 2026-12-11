@@ -1,62 +1,39 @@
-# 🚀 My Portfolio
+# My Portfolio
 
-An interactive personal portfolio built with **[Reflex](https://reflex.dev/)**, a pure Python framework for building web applications. This portfolio belongs to **Mario C.**, Actuary focused on robust solutions, mathematical models, and automation.
+Personal portfolio and blog built with **Astro** (SSR), **MongoDB Atlas**, and configured for **AWS Amplify Hosting**.
 
-> **Note**: This template is completely free to use! Feel free to fork it, modify it, and use it for your own portfolio. This project was heavily inspired by the design and vibe of [t3.gg](https://t3.gg/).
+## Stack
 
-## ✨ Features
+- **Astro** (`output: "server"` with `astro-aws-amplify`)
+- **MongoDB** (`mi_portafolio` database with `profile`, `projects`, and `posts` collections)
+- **Tailwind CSS v4** + **Radix Colors** (`slate` light/dark theme)
+- **Geist Mono** typography
 
-- Home, About, Projects, and Blog integrated.
-- **Dynamic Blog**: Reads Markdown articles directly from the `blog_posts/` folder.
-- **Centralized Data**: All personal information and projects are easily managed via `content.json`.
-- **Modern Styling**: Uses TailwindCSS integrated through the Reflex V4 plugin.
+## Local Development
 
-## 🛠 Core Technologies
-
-- **Python 3.13+**
-- **Reflex** (`>=0.8.28`) for the complete creation of the UI and logic.
-- **Python-Frontmatter** for managing metadata in blog posts (`.md`).
-- **Tailwind V4 Plugin**.
-- **[uv](https://docs.astral.sh/uv/)** for ultra-fast Python package and project management.
-
-## 📁 Project Structure
-
-```text
-├── Mi_portafolio/          # Core logic of the Reflex framework.
-│   ├── backend/            # Global state management or other backend services.
-│   ├── components/         # Reusable UI components (layout, navbar, etc.)
-│   └── pages/              # Reflex route modules (index, about, projects, blog, post)
-├── blog_posts/             # Articles and posts in raw Markdown format.
-├── content.json            # Lightweight database for bio, urls, and projects.
-├── pyproject.toml          # Package manifest and system dependencies.
-└── rxconfig.py             # Global Reflex configuration and plugins.
-```
-
-## 🚀 Installation and Usage
-
-This project uses `uv` for dependency management.
-
-1. **Clone the repository and enter the directory**:
-   ```bash
-   git clone <repo-url>
-   cd Mi-portafolio
+1. Install dependencies:
+   ```sh
+   npm install
+   ```
+2. Configure `.env` (see `.env.example`):
+   ```env
+   MONGODB_URI="mongodb+srv://<usuario>:<password>@cluster0.a2wiyp6.mongodb.net/"
+   MONGODB_DB="mi_portafolio"
+   ```
+3. (Optional) Seed initial data into MongoDB:
+   ```sh
+   npm run seed
+   ```
+4. Start dev server:
+   ```sh
+   npm run dev
    ```
 
-2. **Sync the project with `uv`**:
-   This will automatically create a virtual environment and install the dependencies from `pyproject.toml`.
-   ```bash
-   uv sync
-   ```
+## Deploying to AWS Amplify
 
-3. **Initialize and run in development mode**:
-   ```bash
-   uv run reflex init
-   uv run reflex run
-   ```
-   Open [http://localhost:3000](http://localhost:3000) in your web browser.
-
-## 📝 Content Management
-
-- **Profile and Projects**: Edit the `content.json` file to modify personal data, biography, GitHub/LinkedIn links, and your projects carousel.
-- **Blog Posts**: To add a new post, create an `.md` file in the `blog_posts/` folder using *frontmatter* blocks in the header (YAML) and your content below. Reflex will render it interactively at the `/blog/[slug]` route.
-
+1. Connect this repository in the **AWS Amplify Console** (Amplify will detect `amplify.yml`).
+2. Add the following **Environment Variables** in Amplify Hosting:
+   - `_CUSTOM_IMAGE`: `amplify:al2023` (required for Node.js 22+)
+   - `MONGODB_URI`: your MongoDB Atlas connection string
+   - `MONGODB_DB`: `mi_portafolio` *(optional, defaults to `mi_portafolio`)*
+3. Deploy — `amplify.yml` builds the SSR bundle into `.amplify-hosting` and injects the MongoDB environment variables into `.amplify-hosting/compute/default/.env`.

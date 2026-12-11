@@ -1,0 +1,35 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import BackLink from "../../components/BackLink.astro";
+import { getProfile, getPostBySlug } from "../../lib/mongodb";
+import { renderMarkdown } from "../../lib/markdown";
+
+const slug = Astro.params.slug ?? "";
+const [profile, foundPost] = await Promise.all([
+  getProfile(),
+  slug ? getPostBySlug(slug) : Promise.resolve(null),
+]);
+
+if (!foundPost) {
+  Astro.response.status = 404;
+}
+
+const post = foundPost ?? {
+  slug,
+  title: "post no encontrado",
+  date: "",
+  description: "",
+  content: "este post no existe.",
+};
+
+const contentHtml = renderMarkdown(post.content);
+---
+
+<Layout profile={profile} title={`${post.title} — ${profile.name}`}>
+  <div class="content-stack animate-child-stagger">
+    <h1 class="post-detail-title">{post.title}</h1>
+    {post.date && <p class="post-detail-date">{post.date}</p>}
+    <div class="markdown-body" set:html={contentHtml} />
+    <BackLink text="<- back to blog" url="/blog" />
+  </div>
+</Layout>

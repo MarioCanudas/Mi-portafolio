@@ -1,0 +1,23 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import BackLink from "../../components/BackLink.astro";
+import { getProfile, getPosts } from "../../lib/mongodb";
+
+const [profile, posts] = await Promise.all([getProfile(), getPosts()]);
+---
+
+<Layout profile={profile} title={`blog — ${profile.name}`}>
+  <div class="blog-stack">
+    <h1 class="blog-heading">blog</h1>
+    {
+      posts.map((post) => (
+        <a href={`/blog/${post.slug}`} class="post-item">
+          <span class="post-item-title">{post.title}</span>
+          <span class="post-item-spacer" />
+          <span class="post-item-date">{post.date}</span>
+        </a>
+      ))
+    }
+    <BackLink />
+  </div>
+</Layout>

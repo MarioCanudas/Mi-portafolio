@@ -1,0 +1,16 @@
+---
+import Layout from "../layouts/Layout.astro";
+import BackLink from "../components/BackLink.astro";
+import { getProfile } from "../lib/mongodb";
+import { renderMarkdown } from "../lib/markdown";
+
+const profile = await getProfile();
+const aboutHtml = renderMarkdown(profile.about_md);
+---
+
+<Layout profile={profile} title={`about — ${profile.name}`}>
+  <div class="content-stack animate-child-stagger">
+    <div class="markdown-body" set:html={aboutHtml} />
+    <BackLink />
+  </div>
+</Layout>

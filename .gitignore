@@ -1,6 +1,12 @@
-assets/external/
-*.py[cod]
-.web
-.states
+node_modules/
+dist/
+.astro/
+.amplify-hosting/
+.env
+.env.*
+!.env.example
+.DS_Store
 __pycache__/
-*.db
+*.py[cod]
+*.egg-info/
+.venv/

@@ -1,0 +1,18 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { getProfile } from "../lib/mongodb";
+
+const profile = await getProfile();
+---
+
+<Layout profile={profile} maxWidth="280px">
+  <div class="index-stack animate-child-stagger">
+    <h1 class="index-name">{profile.name}</h1>
+    <p class="index-role">{profile.role}</p>
+    <nav class="index-links animate-child-stagger" aria-label="Main navigation">
+      <a href="/projects" class="index-link">projects</a>
+      <a href="/about" class="index-link">about</a>
+      <a href="/blog" class="index-link">blog</a>
+    </nav>
+  </div>
+</Layout>
